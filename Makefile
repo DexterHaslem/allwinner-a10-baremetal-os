@@ -19,12 +19,12 @@ mksunxiboot:
 main.elf: main.c mem.ld
 	$(CROSS_CC) -g $(CFLAGS) $< -nostdlib -o $@ -T mem.ld -Wl,-N
 
-bootable:
+bootable: mksunxiboot
 	$(CROSS)objcopy -O binary main.elf main.bin
-	./mksunxiboot main.bin main.sdraw
+	./mksunxiboot main.bin main.sunxi
 
 clean:
-	rm -rf main.elf mksunxiboot main.sdraw main.bin
+	rm -rf main.elf mksunxiboot main.sunxi main.bin
 
 #frysdmac:  bootable
 #dd if=./uart0-helloworld-sdboot.sunxi of=/dev/diskX bs=1024 seek=8 
@@ -37,3 +37,5 @@ clean:
 # not going to leave in for unwittingly nuking disks
 # fry:
 # dd if=u-boot-sunxi-with-spl.bin of=/dev/sdb bs=1024 seek=8  
+#
+
